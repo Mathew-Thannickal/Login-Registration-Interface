@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" data-page="login">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Responsive cyberpunk login interface with basic form validation." />
+  <title>NexusAuth | System Authentication</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Cyberpunk Canvas Background -->
+  <canvas id="cyberCanvas"></canvas>
+  <div class="scanlines"></div>
+
+  <main class="auth-page">
+    <section class="brand-panel">
+      <div class="brand-content">
+        <a class="logo" href="login.html" aria-label="NexusAuth home">
+          <span class="logo-mark">N</span>
+          <span>NEXUSAUTH // OS.01</span>
+        </a>
+        <div class="hero-text">
+          <p class="eyebrow">// IDENTITY AUTHENTICATION PROTOCOL</p>
+          <h1>ACCESS NEURAL GATEWAY.</h1>
+          <p>Establish direct cortical link. Accessing mainframe nodes requires valid security clearance tokens. Keep scanner sync active.</p>
+        </div>
+        <div class="feature-list" aria-label="Security channels">
+          <div id="featUplink"><span>🔐</span><p>SECURE UPLINK</p></div>
+          <div id="featGlitch"><span>⚠️</span><p>GLITCH WATCHER</p></div>
+          <div id="featDisplay"><span>📱</span><p>NEURAL DISPLAY</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="form-panel">
+      <div class="control-box">
+        <button class="sound-toggle" id="soundToggle" type="button" aria-label="Mute audio" title="Toggle audio feedback">
+          <span id="soundIcon">🔇</span>
+        </button>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme" title="Switch theme">
+          <span id="themeIcon">🌙</span>
+        </button>
+      </div>
+
+      <div class="form-card">
+        <div class="form-header">
+          <p class="eyebrow">// AUTH_REQUIRED</p>
+          <h2>SIGN IN PROTOCOL</h2>
+          <p>Please enter your access credentials to verify credentials.</p>
+        </div>
+
+        <form id="loginForm" novalidate>
+          <div class="input-group">
+            <label for="loginIdentifier"><span class="label-bracket">[</span>USER IDENTIFIER<span class="label-bracket">]</span></label>
+            <div class="cyber-input-wrapper">
+              <input id="loginIdentifier" name="loginIdentifier" type="text" placeholder="username@nexus.net" autocomplete="username" required />
+              <div class="cyber-input-glow"></div>
+            </div>
+            <small class="error-message" id="loginIdentifierError"></small>
+          </div>
+
+          <div class="input-group">
+            <label for="loginPassword"><span class="label-bracket">[</span>PASSPHRASE KEY<span class="label-bracket">]</span></label>
+            <div class="cyber-input-wrapper">
+              <div class="password-field">
+                <input id="loginPassword" name="loginPassword" type="password" placeholder="••••••••" autocomplete="current-password" required />
+                <button class="password-toggle" type="button" data-target="loginPassword" aria-label="Show password">👁</button>
+              </div>
+              <div class="cyber-input-glow"></div>
+            </div>
+            <small class="error-message" id="loginPasswordError"></small>
+          </div>
+
+          <div class="form-options">
+            <label class="checkbox-line">
+              <input id="rememberMe" name="rememberMe" type="checkbox" />
+              <span>PERSIST UPLINK</span>
+            </label>
+            <a href="#" class="small-link" id="forgotLink">FORGOT KEY?</a>
+          </div>
+
+          <button class="primary-button" type="submit">AUTHORIZE LINK</button>
+        </form>
+
+        <p class="switch-text">UNREGISTERED UPLINK? <a href="signup.html">CREATE GATEWAY</a></p>
+
+        <div class="demo-note"><strong>[SEC_PROTOCOL_A]:</strong> Sandbox validation interface active. Direct neural link is local and simulated.</div>
+      </div>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
